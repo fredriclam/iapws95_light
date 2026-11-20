@@ -260,7 +260,7 @@ cpdef TransportStruct transport_coeffs_pure(DTYPE_t rho, DTYPE_t T):
   ld2 = L2 * rhobar * (_c_p / R) * Tbar / mubar * Z
 
   return TransportStruct(
-    mubar * mu0,                # viscosity
+    mubar * mustar,                # viscosity
     (ld0 * ld1 + ld2) * ldstar, # thermal_conductivity
     dpdv,                       # dpdv
     dpdT,                       # dpdT
