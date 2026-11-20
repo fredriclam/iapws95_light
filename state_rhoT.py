@@ -6,6 +6,7 @@ for usual applications involving only water.
 import numpy as np
 import iapws95_light.float_phi_functions as float_phi_functions
 import iapws95_light.float_mix_functions as float_mix_functions
+import iapws95_light.float_transport_functions as float_transport_functions
 
 ''' Load critical properties. '''
 Tc = 647.096      # K
@@ -160,8 +161,12 @@ def dpdv_dpdT(rho, T):
   return np.array([out["second"], out["first"]]) # dpdv, dpdT
 
 def isobar(p):
-  ''' Compute isobar (rho, T) at pressure p '''
+  ''' Compute isobar (rho, T) at pressure p. '''
   pass
+
+def transport_coeffs(rho, T):
+  ''' Return dict with viscosity, thermal conductivity, and more. '''
+  return float_transport_functions.transport_coeffs(rho, T)
 
 # Compute saturation curve (p, T, rhol, rhov)
 _Tsat_curve_near_crit = Tc - np.geomspace(1e-6, 1, 100,endpoint=False)[::-1]

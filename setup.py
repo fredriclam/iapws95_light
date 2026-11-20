@@ -19,7 +19,11 @@ extensions = [
   Extension("float_mix_functions",
     ["float_mix_functions.pyx"],
     include_dirs=[numpy.get_include()],
-    define_macros=[("NPY_NO_DEPRECATED_API", "NPY_1_7_API_VERSION")]), 
+    define_macros=[("NPY_NO_DEPRECATED_API", "NPY_1_7_API_VERSION")]),
+  Extension("float_transport_functions",
+      ["float_transport_functions.pyx"],
+    include_dirs=[numpy.get_include()],
+    define_macros=[("NPY_NO_DEPRECATED_API", "NPY_1_7_API_VERSION")]),
 ]
 setup(
     ext_modules = cythonize(extensions, annotate=True)

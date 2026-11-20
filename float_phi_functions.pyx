@@ -2270,7 +2270,7 @@ cpdef SatTriple prho_sat(DTYPE_t T) noexcept:
   d0 = satl_spline(T) / rhoc
   d1 = satv_spline(T) / rhoc
 
-  for i in range(1):
+  for i in range(3): # range(1)
     # Compute phi derivative values
     _phirall_0 = fused_phir_d3(d0, t)
     _phirall_1 = fused_phir_d3(d1, t)
@@ -4168,6 +4168,37 @@ cpdef DTYPE_t p(DTYPE_t rho, DTYPE_t T):
   cdef DTYPE_t d = rho / rhoc
   cdef DTYPE_t t = Tc / T
   cdef DTYPE_t _phir_d, _phir_dd
+  cdef Pair pair
+  cdef SatTriple sat_triple
+
+  if T < Tc:
+    # Check saturation curves
+    sat_triple = prho_sat(T)
+    psat, rho_satl, rho_satv = \
+      sat_triple.psat, sat_triple.rho_satl, sat_triple.rho_satv
+    if rho_satv <= rho and rho <= rho_satl:
+      return sat_triple.psat
+    # TODO: Near-critical-point treatment
+    pass
+
+  # Pure phase pressure computation
+  pair = fused_phir_d_phir_dd(d, t)
+  _phir_d = pair.first
+  return rho * R * T * (1.0 + d * _phir_d)
+
+
+@cython.boundscheck(False)
+@cython.wraparound(False)
+@cython.nonecheck(False)
+@cython.cdivision(True)
+cpdef DTYPE_t p_approx(DTYPE_t rho, DTYPE_t T):
+  ''' Pressure (SI -- Pa) with approximate saturation curve for performance.
+  Goal is to estimate if near saturation curve without computing saturation
+  curve; if near, calculate saturation curve to full accuracy.
+   '''
+  cdef DTYPE_t d = rho / rhoc
+  cdef DTYPE_t t = Tc / T
+  cdef DTYPE_t _phir_d, _phir_dd
   cdef DTYPE_t _c0, _c1, _c2
   cdef DTYPE_t dsatl = 1.0
   cdef DTYPE_t dsatv = 0
@@ -4200,6 +4231,7 @@ cpdef DTYPE_t p(DTYPE_t rho, DTYPE_t T):
   pair = fused_phir_d_phir_dd(d, t)
   _phir_d = pair.first
   return rho * R * T * (1.0 + d * _phir_d)
+
 
 @cython.boundscheck(False)
 @cython.wraparound(False)
