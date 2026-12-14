@@ -164,8 +164,10 @@ def isobar(p):
   ''' Compute isobar (rho, T) at pressure p. '''
   pass
 
-def transport_coeffs(rho, T):
+def transport_coeffs(rho, T, assume_pure=False):
   ''' Return dict with viscosity, thermal conductivity, and more. '''
+  if assume_pure:
+    return float_transport_functions.transport_coeffs_pure(rho, T)
   return float_transport_functions.transport_coeffs(rho, T)
 
 # Compute saturation curve (p, T, rhol, rhov)

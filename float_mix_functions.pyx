@@ -490,7 +490,7 @@ cpdef DTYPE_t rho_l_pt(DTYPE_t p, DTYPE_t T):
   cdef DTYPE_t f, df, step
   cdef Pair out_pair
   # Newton's method for pressure
-  for i in range(12):
+  for i in range(50):
     # Compute (phir_d, phir_dd)
     out_pair = fused_phir_d_phir_dd(d, Tc/T)
     f = d + d * d * out_pair.first - p / (rhoc * R * T)
