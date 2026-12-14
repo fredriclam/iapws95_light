@@ -9,4 +9,8 @@ single_phi_functions*.pyd
 float_mix_functions.c
 float_mix_functions*.pyd
 float_mix_functions.html
+float_transport_functions.c
+float_transport_functions*.pyd
+float_transport_functions.html
+* Edit conflict*
 
